@@ -39,6 +39,7 @@
 #include "common.h"
 #include "systick.h"
 #include "uart.h"
+#include "filter_ctrl.h"
 #include "bpf_sampling.h"
 
 void TIMER_0_INST_IRQHandler(void)
@@ -54,6 +55,7 @@ int main(void)
     dds_init();
     button_init();
     state_init();
+    filter_init();
     oled_init();
     uart_init();
     bpf_sampling_init();

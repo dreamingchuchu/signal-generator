@@ -1,6 +1,7 @@
 #include "state_manager.h"
 #include "dds_engine.h"
 #include "common.h"
+#include "filter_ctrl.h"
 #include "bpf_sampling.h"
 #include "hal_timer.h"
 
@@ -25,6 +26,7 @@ void state_process_event(button_event_t event)
             current_filter = FILTER_BPF;
             bpf_sampling_set_rate(BPF_SAMPLING_RATE_DEFAULT);
             dds_set_frequency(20000);
+            filter_set_type(FILTER_BPF);
         } else {
             current_mode = MODE_LPF;
             current_freq_index = FREQ_INDEX_1KHZ;
@@ -35,6 +37,7 @@ void state_process_event(button_event_t event)
             dds_set_frequency(1000);
             hal_timer_enable_irq();
             hal_timer_start();
+            filter_set_type(FILTER_LPF);
         }
     } else if (event == BTN_KEY2_SHORT) {
         if (current_mode == MODE_LPF) {
@@ -69,6 +72,7 @@ void state_set_mode(system_mode_t mode)
         current_filter = FILTER_BPF;
         bpf_sampling_set_rate(BPF_SAMPLING_RATE_DEFAULT);
         dds_set_frequency(20000);
+        filter_set_type(FILTER_BPF);
     } else {
         current_freq_index = FREQ_INDEX_1KHZ;
         current_filter = FILTER_LPF;
@@ -78,6 +82,7 @@ void state_set_mode(system_mode_t mode)
         dds_set_frequency(1000);
         hal_timer_enable_irq();
         hal_timer_start();
+        filter_set_type(FILTER_LPF);
     }
 }
 
