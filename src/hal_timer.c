@@ -42,3 +42,14 @@ void hal_timer_enable_irq(void)
 {
     NVIC_EnableIRQ(TIMER_0_INST_INT_IRQN);
 }
+
+uint32_t hal_timer_get_period(void)
+{
+    uint32_t load_value = DL_TimerA_getLoadValue(TIMER_0_INST);
+    uint32_t period_us = ((load_value + 1) * 1000000U) / CPUCLK_FREQ;
+    
+    if (period_us < 1) period_us = 1;
+    if (period_us > 1000000) period_us = 1000000;
+    
+    return period_us;
+}

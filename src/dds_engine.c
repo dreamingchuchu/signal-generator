@@ -269,7 +269,7 @@ static const uint16_t sine_table[4096] = {
 static volatile uint32_t phase_acc = 0;
 static volatile uint32_t phase_inc = 42949673;
 static uint32_t current_freq = 1000;
-static const uint32_t sample_rate = 100000;  /* 固定 100kHz */
+static uint32_t sample_rate = DEFAULT_SAMPLING_RATE;
 
 void dds_init(void)
 {
@@ -308,4 +308,21 @@ void dds_timer_isr(void)
     phase_acc += phase_inc;
     hal_dac_output(sine_table[(phase_acc >> 20) & 0xFFF]);
     DL_TimerA_clearInterruptStatus(TIMER_0_INST, DL_TIMER_INTERRUPT_ZERO_EVENT);
+}
+
+uint32_t dds_get_sample_rate(void)
+{
+    return sample_rate;
+}
+
+void dds_set_sample_rate(uint32_t rate_hz)
+{
+    if (rate_hz < 1) rate_hz = 1;
+    if (rate_hz > 1000000) rate_hz = 1000000;
+    
+    sample_rate = rate_hz;
+    
+    if (current_freq > 0) {
+        phase_inc = (uint32_t)(((uint64_t)current_freq << 32) / sample_rate);
+    }
 }
