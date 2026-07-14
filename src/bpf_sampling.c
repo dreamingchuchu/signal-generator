@@ -24,19 +24,6 @@ static int32_t validate_rate_range(uint32_t rate_hz)
     return 0;
 }
 
-static uint32_t calc_timer_period(uint32_t rate_hz)
-{
-    if (rate_hz == 0) {
-        return 10;
-    }
-    
-    uint32_t period_us = 1000000U / rate_hz;
-    
-    if (period_us < 1) period_us = 1;
-    if (period_us > 1000000) period_us = 1000000;
-    
-    return period_us;
-}
 
 static void log_config_change(uint32_t old_rate, uint32_t new_rate, uint8_t operator_id)
 {

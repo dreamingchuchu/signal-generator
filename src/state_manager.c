@@ -44,14 +44,7 @@ void state_process_event(button_event_t event)
         }
     }
 }
-    } else if (event == BTN_KEY2_SHORT) {
-        if (current_mode == MODE_LPF) {
-            current_freq_index = (current_freq_index + 1) % 4;
-            uint32_t freq = freq_table[current_freq_index];
-            dds_set_frequency(freq);
-        }
-    }
-}
+
 
 system_mode_t state_get_mode(void)
 {
