@@ -80,4 +80,4 @@ void state_set_mode(system_mode_t mode)
         hal_timer_start();
     }
 }
-}
+
