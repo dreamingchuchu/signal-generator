@@ -32,8 +32,8 @@ static uint32_t calc_timer_period(uint32_t rate_hz)
     
     uint32_t period_us = 1000000U / rate_hz;
     
-    if (period_us < 2) period_us = 2;
-    if (period_us > 5) period_us = 5;
+    if (period_us < 1) period_us = 1;
+    if (period_us > 1000000) period_us = 1000000;
     
     return period_us;
 }
@@ -72,6 +72,8 @@ int32_t bpf_sampling_set_rate(uint32_t rate_hz)
     
     uint32_t period_us = calc_timer_period(rate_hz);
     
+    dds_stop();
+    
     hal_timer_init(period_us);
     
     dds_set_sample_rate(rate_hz);
@@ -81,11 +83,15 @@ int32_t bpf_sampling_set_rate(uint32_t rate_hz)
         dds_set_frequency(current_freq);
     }
     
+    dds_start();
+    
     log_config_change(old_rate, rate_hz, 0);
     
-    uint32_t sampling_points = rate_hz / current_freq;
-    if (sampling_points < 10) {
-        return WARN_SAMPLING_POINTS_LOW;
+    if (current_freq > 0) {
+        uint32_t sampling_points = rate_hz / current_freq;
+        if (sampling_points < 10) {
+            return WARN_SAMPLING_POINTS_LOW;
+        }
     }
     
     return 0;

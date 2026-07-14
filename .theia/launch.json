@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "task1",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "task1",
+                "resourceId": "/task1"
+            },
+            "targetConfig": "targetConfigs/MSPM0G3507.ccxml"
+        }
+    ]
+}
