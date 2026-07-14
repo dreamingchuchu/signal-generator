@@ -7,7 +7,7 @@ SHELL = cmd.exe
 # Each subdirectory must supply rules for building sources it contributes
 ti/driverlib/m0p/sysctl/%.o: ../ti/driverlib/m0p/sysctl/%.c $(GEN_OPTS) | $(GEN_FILES) $(GEN_MISC_FILES)
 	@echo 'Arm Compiler: "$<"'
-	"D:/ti/ccs2050/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/bin/tiarmclang.exe" -c @"device.opt"  -march=thumbv6m -mcpu=cortex-m0plus -mfloat-abi=soft -mlittle-endian -mthumb -O2 -I"C:/Users/29981/Desktop/task/task1/task1" -I"C:/Users/29981/Desktop/task/task1/task1/Debug" -I"D:/ti/ccs2050/mspm0_sdk_2_10_00_04/source/third_party/CMSIS/Core/Include" -I"D:/ti/ccs2050/mspm0_sdk_2_10_00_04/source" -I"C:/Users/29981/Desktop/task/task1/task1/inc" -gdwarf-3 -Wall -MMD -MP -MF"ti/driverlib/m0p/sysctl/$(basename $(<F)).d_raw" -MT"$(@)"  $(GEN_OPTS__FLAG) -o"$@" "$<"
+	"D:/ti/ccs2050/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/bin/tiarmclang.exe" -c @"device.opt"  -march=thumbv6m -mcpu=cortex-m0plus -mfloat-abi=soft -mlittle-endian -mthumb -O2 -I"C:/Users/29981/Desktop/task/task1/task1" -I"C:/Users/29981/Desktop/task/task1/task1/Debug" -I"D:/ti/ccs2050/mspm0_sdk_2_10_00_04/source/third_party/CMSIS/Core/Include" -I"D:/ti/ccs2050/mspm0_sdk_2_10_00_04/source" -I"C:/Users/29981/Desktop/task/task1/task1/inc" -gdwarf-3 -Wall -MMD -MP -MF"ti/driverlib/m0p/sysctl/$(basename $(<F)).d_raw" -MT"$(@)"  @"./device.opt" -o"$@" "$<"
 	@echo ' '
 
 

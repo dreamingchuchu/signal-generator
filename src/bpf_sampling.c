@@ -70,12 +70,9 @@ int32_t bpf_sampling_set_rate(uint32_t rate_hz)
     
     uint32_t old_rate = dds_get_sample_rate();
     
-    uint32_t period_us = calc_timer_period(rate_hz);
-    
     hal_timer_disable_irq();
-
     
-    hal_timer_init(period_us);
+    hal_timer_init_by_rate(rate_hz);
     
     dds_set_sample_rate(rate_hz);
     

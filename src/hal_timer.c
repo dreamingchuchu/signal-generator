@@ -15,17 +15,31 @@ void hal_timer_init(uint32_t period_us)
     if (period_us < 1) period_us = 1;
     if (period_us > 1000000) period_us = 1000000;
 
-    /* TimerA向上计数模式：周期 = (LOAD+1) / CPUCLK_FREQ
-     * 因此 LOAD = (period_us * CPUCLK_FREQ) / 1000000 - 1
-     * 参考TI配置工具注释：TIMER_0_INST_LOAD_VALUE = (10us * 32000000 Hz) - 1
-     */
     uint32_t load_value = (period_us * CPUCLK_FREQ) / 1000000;
     if (load_value > 0) {
         load_value -= 1;
     }
 
     DL_TimerA_stopCounter(TIMER_0_INST);
+    DL_TimerA_clearInterruptStatus(TIMER_0_INST, DL_TIMER_INTERRUPT_ZERO_EVENT);
     DL_TimerA_setLoadValue(TIMER_0_INST, load_value);
+    DL_TimerA_setTimerCount(TIMER_0_INST, 0);
+}
+
+void hal_timer_init_by_rate(uint32_t rate_hz)
+{
+    if (rate_hz < 1) rate_hz = 1;
+    if (rate_hz > 10000000) rate_hz = 10000000;
+
+    uint32_t load_value = CPUCLK_FREQ / rate_hz;
+    if (load_value > 0) {
+        load_value -= 1;
+    }
+
+    DL_TimerA_stopCounter(TIMER_0_INST);
+    DL_TimerA_clearInterruptStatus(TIMER_0_INST, DL_TIMER_INTERRUPT_ZERO_EVENT);
+    DL_TimerA_setLoadValue(TIMER_0_INST, load_value);
+    DL_TimerA_setTimerCount(TIMER_0_INST, 0);
 }
 
 void hal_timer_start(void)

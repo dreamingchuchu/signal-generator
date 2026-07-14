@@ -268,8 +268,13 @@ static const uint16_t sine_table[4096] = {
 
 static volatile uint32_t phase_acc = 0;
 static volatile uint32_t phase_inc = 42949673;
-static uint32_t current_freq = 1000;
-static uint32_t sample_rate = DEFAULT_SAMPLING_RATE;
+static volatile uint32_t current_freq = 1000;
+static volatile uint32_t sample_rate = DEFAULT_SAMPLING_RATE;
+
+static void dds_update_phase_inc(void)
+{
+    phase_inc = (uint32_t)(((uint64_t)current_freq << 32) / sample_rate);
+}
 
 void dds_init(void)
 {

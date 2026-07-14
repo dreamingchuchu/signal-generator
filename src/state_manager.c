@@ -30,13 +30,20 @@ void state_process_event(button_event_t event)
             current_freq_index = FREQ_INDEX_1KHZ;
             current_filter = FILTER_LPF;
             hal_timer_disable_irq();
-
-            hal_timer_init(10);
+            hal_timer_init_by_rate(DEFAULT_SAMPLING_RATE);
             dds_set_sample_rate(DEFAULT_SAMPLING_RATE);
             dds_set_frequency(1000);
             hal_timer_enable_irq();
             hal_timer_start();
         }
+    } else if (event == BTN_KEY2_SHORT) {
+        if (current_mode == MODE_LPF) {
+            current_freq_index = (current_freq_index + 1) % 4;
+            uint32_t freq = freq_table[current_freq_index];
+            dds_set_frequency(freq);
+        }
+    }
+}
     } else if (event == BTN_KEY2_SHORT) {
         if (current_mode == MODE_LPF) {
             current_freq_index = (current_freq_index + 1) % 4;
@@ -73,11 +80,11 @@ void state_set_mode(system_mode_t mode)
         current_freq_index = FREQ_INDEX_1KHZ;
         current_filter = FILTER_LPF;
         hal_timer_disable_irq();
-
-        hal_timer_init(10);
+        hal_timer_init_by_rate(DEFAULT_SAMPLING_RATE);
         dds_set_sample_rate(DEFAULT_SAMPLING_RATE);
         dds_set_frequency(1000);
         hal_timer_enable_irq();
         hal_timer_start();
     }
+}
 }
