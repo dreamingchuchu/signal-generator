@@ -72,7 +72,8 @@ int32_t bpf_sampling_set_rate(uint32_t rate_hz)
     
     uint32_t period_us = calc_timer_period(rate_hz);
     
-    dds_stop();
+    hal_timer_disable_irq();
+    hal_timer_stop();
     
     hal_timer_init(period_us);
     
@@ -83,7 +84,8 @@ int32_t bpf_sampling_set_rate(uint32_t rate_hz)
         dds_set_frequency(current_freq);
     }
     
-    dds_start();
+    hal_timer_enable_irq();
+    hal_timer_start();
     
     log_config_change(old_rate, rate_hz, 0);
     

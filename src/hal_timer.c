@@ -43,6 +43,11 @@ void hal_timer_enable_irq(void)
     NVIC_EnableIRQ(TIMER_0_INST_INT_IRQN);
 }
 
+void hal_timer_disable_irq(void)
+{
+    NVIC_DisableIRQ(TIMER_0_INST_INT_IRQN);
+}
+
 uint32_t hal_timer_get_period(void)
 {
     uint32_t load_value = DL_TimerA_getLoadValue(TIMER_0_INST);
