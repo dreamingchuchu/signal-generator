@@ -1,0 +1,11 @@
+#ifndef _HAL_TIMER_H_
+#define _HAL_TIMER_H_
+
+#include <stdint.h>
+
+void hal_timer_init(uint32_t period_us);
+void hal_timer_start(void);
+void hal_timer_stop(void);
+void hal_timer_enable_irq(void);
+
+#endif
