@@ -44,7 +44,7 @@ static void log_config_change(uint32_t old_rate, uint32_t new_rate, uint8_t oper
     
     entry->old_rate = old_rate;
     entry->new_rate = new_rate;
-    entry->timestamp = systick_get_ticks();
+    entry->timestamp = systick_get_tick();
     entry->operator_id = operator_id;
     
     config_log_index = (config_log_index + 1) % CONFIG_LOG_CAPACITY;
