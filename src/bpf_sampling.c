@@ -73,7 +73,7 @@ int32_t bpf_sampling_set_rate(uint32_t rate_hz)
     uint32_t period_us = calc_timer_period(rate_hz);
     
     hal_timer_disable_irq();
-    hal_timer_stop();
+
     
     hal_timer_init(period_us);
     

@@ -24,7 +24,7 @@ void hal_timer_init(uint32_t period_us)
         load_value -= 1;
     }
 
-    /* 直接写 LOAD 寄存器, 下个周期生效, 无需停定时器 */
+    DL_TimerA_stopCounter(TIMER_0_INST);
     DL_TimerA_setLoadValue(TIMER_0_INST, load_value);
 }
 
