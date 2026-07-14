@@ -287,8 +287,8 @@ void dds_set_frequency(uint32_t freq_hz)
 {
     if (freq_hz < 1) freq_hz = 1;
     if (freq_hz > 50000) freq_hz = 50000;
-    phase_inc = (uint32_t)(((uint64_t)freq_hz << 32) / sample_rate);
     current_freq = freq_hz;
+    dds_update_phase_inc();
     phase_acc = 0;
 }
 
@@ -328,6 +328,6 @@ void dds_set_sample_rate(uint32_t rate_hz)
     sample_rate = rate_hz;
     
     if (current_freq > 0) {
-        phase_inc = (uint32_t)(((uint64_t)current_freq << 32) / sample_rate);
+        dds_update_phase_inc();
     }
 }
